@@ -1,0 +1,41 @@
+{
+  "title": "Ukraine Official Telegram Monitor",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "includeDefaultChannels": {
+      "title": "Include official Ukrainian channels",
+      "type": "boolean",
+      "description": "President Zelenskyy, Office of the President, Verkhovna Rada, Foreign Minister Sybiha, First Deputy PM Shmyhal, National Bank of Ukraine, General Staff.",
+      "default": true
+    },
+    "channels": {
+      "title": "Extra public Telegram channels",
+      "type": "array",
+      "description": "Usernames or links of any extra public channels, e.g. @channel or https://t.me/channel",
+      "editor": "stringList",
+      "default": []
+    },
+    "sinceMinutes": {
+      "title": "Only posts from the last N minutes",
+      "type": "integer",
+      "description": "1440 = last 24 hours. Use a small value (e.g. 15) when scheduling the Actor for near-real-time monitoring.",
+      "default": 1440,
+      "minimum": 1
+    },
+    "maxItemsPerChannel": {
+      "title": "Max posts per channel",
+      "type": "integer",
+      "default": 50,
+      "minimum": 1,
+      "maximum": 200
+    },
+    "keywords": {
+      "title": "Keywords filter (optional)",
+      "type": "array",
+      "description": "Keep only posts containing any of these words (any language), e.g. обмін, sanctions, НБУ",
+      "editor": "stringList",
+      "default": []
+    }
+  }
+}

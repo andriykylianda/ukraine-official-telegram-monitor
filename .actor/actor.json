@@ -1,0 +1,22 @@
+{
+  "actorSpecification": 1,
+  "name": "ukraine-official-telegram-monitor",
+  "title": "Ukraine Official Telegram Monitor (President, Parliament, NBU, MFA)",
+  "description": "Structured feed of posts from official Ukrainian government Telegram channels: President Zelenskyy, Office of the President, Verkhovna Rada, Foreign Minister, National Bank, General Staff. Exact timestamps, text, links, views. Add any public channel.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "views": {
+        "overview": {
+          "title": "Posts",
+          "transformation": { "fields": ["publishedAt", "channelTitle", "text", "url", "views", "links"] },
+          "display": { "component": "table" }
+        }
+      }
+    }
+  }
+}
